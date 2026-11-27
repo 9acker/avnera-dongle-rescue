@@ -53,7 +53,7 @@ your result** (see [docs/devices.md](docs/devices.md)); that is how a device bec
 
 ## Requirements
 
-* Python 3.9 or newer
+* Python 3.10 or newer
 * The `.ff` firmware image from the vendor software (SteelSeries GG), installed on Windows:
   `C:\Program Files\SteelSeries\GG\apps\engine\firmware\<product id>\*.ff`.
   On Linux, mount the Windows partition and point `--gg` at it. See [docs/firmware-images.md](docs/firmware-images.md).

@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Rescue Avnera-based wireless USB dongles stuck in the ROM bootloader (170d:0100)"
 readme = "README.md"
 license = { text = "MIT" }
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 classifiers = [
     "License :: OSI Approved :: MIT License",
