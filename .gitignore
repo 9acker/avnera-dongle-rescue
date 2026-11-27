@@ -1,0 +1,13 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+# never commit firmware images, flash dumps or rescue work folders (they contain pairing data)
+*.ff
+*.ef
+*.bin
+*.edevice
+rescue-data/
+backup-*/
+*.pcapng
+*.sr

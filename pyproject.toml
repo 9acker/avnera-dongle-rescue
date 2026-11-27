@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avnera-dongle-rescue"
+dynamic = ["version"]
+description = "Rescue Avnera-based wireless USB dongles stuck in the ROM bootloader (170d:0100)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: System :: Hardware",
+]
+
+[project.optional-dependencies]
+# HID access on Windows/macOS (Linux works without it). Both bindings are supported; pick one.
+# "hidapi" (cython-hidapi) ships the native library in its wheels; use it under its BSD option.
+hidapi = ["hidapi"]
+
+[project.scripts]
+avnera-rescue = "avnera_rescue.cli:main"
+
+[tool.setuptools]
+packages = ["avnera_rescue"]
+
+[tool.setuptools.dynamic]
+version = { attr = "avnera_rescue.__version__" }

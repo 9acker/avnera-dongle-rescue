@@ -1,0 +1,35 @@
+# avnera-dongle-rescue: access for the logged-in user (uaccess)
+# install: sudo cp 60-avnera-dongle-rescue.rules /etc/udev/rules.d/ && sudo udevadm control --reload && replug the dongle
+# Avnera AV6301 ROM bootloader (transmitter/dongle)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="170d", ATTRS{idProduct}=="0100", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="170d", ATTR{idProduct}=="0100", TAG+="uaccess"
+# Arctis 7 (2018) wireless dongle
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="12ad", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1038", ATTR{idProduct}=="12ad", TAG+="uaccess"
+# Arctis 7 (2018) wireless dongle
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="12af", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1038", ATTR{idProduct}=="12af", TAG+="uaccess"
+# Arctis 7 (2017) wireless dongle
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1260", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1038", ATTR{idProduct}=="1260", TAG+="uaccess"
+# Arctis 7 (2017) wireless dongle
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="1262", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1038", ATTR{idProduct}=="1262", TAG+="uaccess"
+# Arctis 1 Wireless dongle
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="12b3", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1038", ATTR{idProduct}=="12b3", TAG+="uaccess"
+# Arctis 1 Wireless Cyberpunk dongle
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="12d0", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1038", ATTR{idProduct}=="12d0", TAG+="uaccess"
+# Arctis 1 Wireless (Xbox) dongle
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="12b6", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1038", ATTR{idProduct}=="12b6", TAG+="uaccess"
+# Arctis 1 Wireless (Xbox) Cyberpunk dongle
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="12d2", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1038", ATTR{idProduct}=="12d2", TAG+="uaccess"
+# Arctis 7P wireless dongle
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="12d5", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1038", ATTR{idProduct}=="12d5", TAG+="uaccess"
+# Arctis 7X wireless dongle
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="12d7", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1038", ATTR{idProduct}=="12d7", TAG+="uaccess"
