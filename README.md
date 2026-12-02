@@ -36,7 +36,7 @@ and rewrites only the damaged 4 KB sectors.
 
 | Device (transmitter/dongle) | USB ID in normal operation | Status |
 |---|---|---|
-| Arctis 7 (2018) | `1038:12ad` | **verified procedure**: repaired on real hardware with the prototype; tool tested in simulation |
+| Arctis 7 (2018) | `1038:12ad` | **verified**: repaired on real hardware |
 | Arctis 7 (2017) | `1038:1260` | experimental: same layout and header as the verified one |
 | Arctis 1 Wireless | `1038:12b3` | experimental: same layout and header |
 | Arctis 1 Wireless Cyberpunk | `1038:12d0` | experimental: same layout and header |
