@@ -18,7 +18,7 @@ vendor software installation. Your dongle's pairing data stays on the dongle.
 > repaired result) and read-only on real hardware, but **not yet end-to-end on a real dongle**.
 > Reports are very welcome.
 
-> Not affiliated with, endorsed by or supported by SteelSeries, Avnera or Skyworks.
+> Not affiliated with, endorsed by or supported by SteelSeries, Logitech, Avnera or Skyworks.
 > Product names are used only to describe compatibility. Writing to a device's flash memory is
 > at your own risk. The tool always makes a verified backup first and asks before every critical step.
 
@@ -44,7 +44,8 @@ and rewrites only the damaged 4 KB sectors.
 | Arctis 7P | `1038:12d5` | experimental: smaller layout |
 | Arctis 7X | `1038:12d7` | experimental: smaller layout |
 | Arctis Pro Wireless base station | `1038:1290` | not supported (the Avnera chip sits behind another MCU) |
-| Headsets (receivers), Avnera bootloader `170d:0101` | – | not supported (their firmware ships encrypted) |
+| Logitech G933 / G933 Snow | `046d:0a5b` | use **Logitech's own updater**; it handles the Avnera bootloader itself and also runs on Linux under Proton. See [docs/logitech-g933.md](docs/logitech-g933.md) |
+| SteelSeries headsets (receivers), Avnera bootloader `170d:0101` | – | not supported (their firmware ships encrypted) |
 
 "Experimental" means the vendor software lists the device as updatable through the Avnera
 bootloader, its image has the same structure, and the tool derives the layout from the image.

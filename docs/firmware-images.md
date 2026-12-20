@@ -37,3 +37,9 @@ firmware version is deliberately not supported.
 
 `avnera-rescue images` marks builds whose SHA-256 is listed in the tool as "known build".
 Unknown builds are still used, but you should report them.
+
+## Logitech G933
+
+Not from GG. The images are embedded as `.ff` text in `G933Update_v27.exe`, which comes with
+Logitech Gaming Software 9.04.49. This tool does not use them. Run that updater instead. For the source, hashes and an
+extraction snippet, see [logitech-g933.md](logitech-g933.md#firmware-source).

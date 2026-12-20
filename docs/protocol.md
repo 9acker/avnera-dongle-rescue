@@ -69,6 +69,30 @@ With a length > 0 the engine appends data bytes and the flash ignores the comman
   operation in the tool is therefore idempotent and resumable.
 * After an erase the bootloader often hangs.
 
+## Timing and transfer size
+
+Measured on a Logitech G933 dongle (AV6301, MX25L1006E) in December 2026. Other dongles may
+behave differently, which is why the tool's defaults stay conservative.
+
+* The delays are what matter. With **no** pause between packets, about a third of the reads came
+  back wrong. With **1 ms** between packets and 5–10 ms after the `84` trigger, every read was
+  correct. That is roughly 10–30 times faster than `protocol.Timing`. Reading every block twice
+  and comparing catches the rare bad transfer.
+* On that dongle, 16-byte transfers (fetched with two 8-byte `81` reads) and **32-byte page
+  programs** (four 8-byte RAM writes, page size `0x20`, length 32) worked reliably. That
+  contradicts the 8-byte limit in *Pitfalls*, which was observed on the Arctis 7 (2018) dongle.
+* Measured: 64 KB read in about 1.2 minutes, and 64 KB programmed and verified page by page in
+  about 10 minutes (5 ms between packets, 30 ms after the trigger).
+
+## Reading the flash ID
+
+The engine always sends the READ opcode from `C424`, followed by three address bytes. To identify
+the chip, set `C424` to `90` (manufacturer/device ID, which takes three dummy address bytes) or to
+`9F` (JEDEC ID), run a normal 8-byte read, then **set `C424` back to `03`**. Like `C425`, this
+value survives soft resets. On the G933 dongle the result was `c2 10 …` / `c2 20 11`, which is a
+Macronix MX25L1006E. For a chip larger than 64 KB, use the size `00 00 02 00` (128 KB) in the
+configuration, otherwise addresses at or above `0x10000` fail.
+
 ## Boot sequence (observed on the SPI bus)
 
 At power-up the ROM briefly probes I²C on the same pins, then sends RDSR (`05`) and

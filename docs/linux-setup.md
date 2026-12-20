@@ -16,6 +16,21 @@ sudo udevadm control --reload
 The rule grants the logged-in user (`uaccess`) access to `170d:0100` and to the listed dongles.
 The same file is in `packaging/`.
 
+## Vendor updaters under Proton
+
+Some vendor update tools also work on Linux under Proton/Wine. Two things are needed:
+* `PROTON_ENABLE_HIDRAW=1`, so that Wine talks to the hidraw nodes
+* a udev rule for every USB ID the updater switches the device to
+
+The Logitech G933 updater, for example, switches the headset to `170d:0101`, which is not in
+the generated rule:
+
+```
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="170d", ATTRS{idProduct}=="0101", MODE="0660", TAG+="uaccess"
+```
+
+See [logitech-g933.md](logitech-g933.md).
+
 ## Checks
 
 ```sh
